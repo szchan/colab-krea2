@@ -17,7 +17,24 @@
 
 ---
 
-## 一、快速上手（默认自动拉起与释放 GPU）
+## 一、环境准备与安装
+
+1. **本地环境**：Python `3.10+`，已配置 Google Colab 算力账号（Pro / Compute Units，支持 L4 或 A100 GPU）。
+2. **安装并登录 `google-colab-cli`**：
+   ```bash
+   uv tool install google-colab-cli
+   # 确认已登录且可连通 Colab
+   colab sessions
+   ```
+3. **克隆本仓库**：
+   ```bash
+   git clone https://github.com/szchan/colab-krea2.git
+   cd colab-krea2
+   ```
+
+---
+
+## 二、快速上手（默认自动拉起与释放 GPU）
 
 ### 1. 直接文生图（默认 `--gpu L4` FP8 + `HDR VAE` + `masterpiece` 预设）
 
@@ -54,13 +71,18 @@
 
 ---
 
-## 二、Agent Skill 接入说明
+## 三、Agent Skill 接入说明
 
-标准 Skill 目录位于 [skills/krea2-anime/](skills/krea2-anime/SKILL.md)，并已软链接到全局通用 Agent Skill 目录：
+标准 Skill 目录位于 [skills/krea2-anime/](skills/krea2-anime/SKILL.md)。安装后即可在 Antigravity、Claude Code 或其他兼容 Agent Skills 规范的工具中自动触发：
 
-- `~/.agents/skills/krea2-anime`
-- `~/.gemini/config/skills/krea2-anime`
-- `~/.claude/skills/krea2-anime`
+```bash
+git clone https://github.com/szchan/colab-krea2.git ~/Projects/colab-krea2
+
+mkdir -p ~/.agents/skills ~/.gemini/config/skills ~/.claude/skills
+ln -sfn ~/Projects/colab-krea2/skills/krea2-anime ~/.agents/skills/krea2-anime
+ln -sfn ~/Projects/colab-krea2/skills/krea2-anime ~/.gemini/config/skills/krea2-anime
+ln -sfn ~/Projects/colab-krea2/skills/krea2-anime ~/.claude/skills/krea2-anime
+```
 
 Agent 触发该 Skill 时会自动遵循：
 - 仅使用默认的临时自清理模式（禁止调用常驻 `up`）；
@@ -69,7 +91,7 @@ Agent 触发该 Skill 时会自动遵循：
 
 ---
 
-## 三、可选：常驻 ComfyUI 网页交互模式
+## 四、可选：常驻 ComfyUI 网页交互模式
 
 如果你需要打开浏览器操作节点界面：
 
@@ -91,7 +113,7 @@ Agent 触发该 Skill 时会自动遵循：
 
 ---
 
-## 四、内置 10 种日漫风格预设（`./krea2.py styles`）
+## 五、内置 10 种日漫风格预设（`./krea2.py styles`）
 
 | 预设 (`--style`) | 默认步数 | 说明 | 核心 LoRA 栈 | 自动触发词 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -115,10 +137,11 @@ Agent 触发该 Skill 时会自动遵循：
 
 ---
 
-## 五、目录结构
+## 六、目录结构
 
 ```text
 .
+├── LICENSE                           # MIT 开源协议
 ├── skills/
 │   └── krea2-anime/                  # 标准跨 Agent Skill 包（唯一源码源）
 │       ├── SKILL.md                  # Agent 触发说明与防泄漏工作流规范
@@ -136,3 +159,10 @@ Agent 触发该 Skill 时会自动遵循：
 ├── README.md
 └── outputs/                          # 本地自动下载保存的 PNG 成图（已加入 .gitignore）
 ```
+
+---
+
+## 七、开源协议与版权声明
+
+- 本仓库中的脚本、ComfyUI 工作流 JSON 与文档基于 [MIT License](LICENSE) 开源。
+- 运行时按需下载的 Krea 2 底模、文本编码器、HDR VAE 及社区日漫 LoRA 权重分别遵循各自上游模型作者的开源或使用许可协议。
