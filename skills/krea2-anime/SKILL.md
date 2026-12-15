@@ -9,13 +9,13 @@ description: >-
 
 # Krea 2 Anime Generator (Ephemeral Colab Skill)
 
-Run Krea 2 anime text-to-image and style-reference generation on Google Colab GPUs through `scripts/krea2.py` in this skill directory (`krea2-anime/`). By default, every `gen` command allocates a fresh GPU VM, downloads only the weights required for your chosen flags, renders all requested images, downloads PNGs locally, and terminates the VM in a guaranteed teardown block.
+Run Krea 2 anime text-to-image and style-reference generation on Google Colab GPUs through `<skill_dir>/scripts/krea2.py` (the `scripts/krea2.py` inside this `krea2-anime` skill directory). By default, every `gen` command allocates a fresh GPU VM, downloads only the weights required for your chosen flags, renders all requested images, downloads PNGs locally, and terminates the VM in a guaranteed teardown block.
 
 ## Steps
 
 ### 1. Check prerequisites
 
-Verify `colab` CLI access and network availability before starting generation (run outside restricted sandboxes):
+Verify `colab` CLI access and network availability before starting generation (`colab`, `gen`, and `cleanup` require network access and `~/.config/colab-cli` credentials outside restricted sandboxes):
 
 ```bash
 colab sessions
@@ -29,7 +29,7 @@ Each ephemeral `gen` invocation spends ~3.5 to 4.5 minutes booting ComfyUI and d
 
 ### 3. Craft prompts and run `gen`
 
-For style presets (`masterpiece`, `chiaroscuro`, `mrpopo`, `z3zz4`, `luminous`, `cel`, `opensky`, `retro`, `anime`, `base`), GPU tiers (`L4` vs `A100`), `--ref` tuning, and high-contrast chiaroscuro prompt formulas, read [`references/styles-and-prompts.md`](references/styles-and-prompts.md). Run `python3 scripts/krea2.py gen --help` when you need exact CLI flag details.
+For style presets (`masterpiece`, `chiaroscuro`, `mrpopo`, `z3zz4`, `luminous`, `cel`, `opensky`, `retro`, `anime`, `base`), GPU tiers (`L4` vs `A100`), `--ref` tuning, and high-contrast chiaroscuro prompt formulas, read [`references/styles-and-prompts.md`](references/styles-and-prompts.md). Invoke `<skill_dir>/scripts/krea2.py` directly (even from a sandboxed shell for `styles` / `--help`, then run `gen` / `cleanup` with network & `~/.config/colab-cli` access).
 
 - **Painterly chiaroscuro anime (default `L4` FP8 + HDR VAE + `masterpiece`):**
   ```bash

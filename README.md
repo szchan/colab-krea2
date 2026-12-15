@@ -73,15 +73,18 @@
 
 ## 三、Agent Skill 接入说明
 
-标准 Skill 目录位于 [skills/krea2-anime/](skills/krea2-anime/SKILL.md)。安装后即可在 Antigravity、Claude Code 或其他兼容 Agent Skills 规范的工具中自动触发：
+标准 Skill 目录位于 [skills/krea2-anime/](skills/krea2-anime/SKILL.md)。由于部分 Agent 沙盒会阻断跨出技能目录的软链接访问，仓库提供 [scripts/install-skill.sh](scripts/install-skill.sh) 将 Skill **以实体文件副本**安装到 `~/.agents/skills`、`~/.gemini/config/skills` 和 `~/.claude/skills`（`git pull` 更新后重新运行一次即可同步）：
 
 ```bash
-git clone https://github.com/szchan/colab-krea2.git ~/Projects/colab-krea2
+git clone https://github.com/szchan/colab-krea2.git
+cd colab-krea2
 
-mkdir -p ~/.agents/skills ~/.gemini/config/skills ~/.claude/skills
-ln -sfn ~/Projects/colab-krea2/skills/krea2-anime ~/.agents/skills/krea2-anime
-ln -sfn ~/Projects/colab-krea2/skills/krea2-anime ~/.gemini/config/skills/krea2-anime
-ln -sfn ~/Projects/colab-krea2/skills/krea2-anime ~/.claude/skills/krea2-anime
+# 一键复制实体文件到全局 Agent 技能目录（非软链接，沙盒安全）
+./scripts/install-skill.sh
+
+# 如只需安装到指定目录，可手动复制或传 --target：
+# ./scripts/install-skill.sh --target ~/.gemini/config/skills
+# 或直接 cp -R skills/krea2-anime ~/.agents/skills/krea2-anime
 ```
 
 Agent 触发该 Skill 时会自动遵循：
@@ -142,6 +145,8 @@ Agent 触发该 Skill 时会自动遵循：
 ```text
 .
 ├── LICENSE                           # MIT 开源协议
+├── scripts/
+│   └── install-skill.sh              # 将 Skill 以实体文件安装到全局 Agent 技能目录
 ├── skills/
 │   └── krea2-anime/                  # 标准跨 Agent Skill 包（唯一源码源）
 │       ├── SKILL.md                  # Agent 触发说明与防泄漏工作流规范
