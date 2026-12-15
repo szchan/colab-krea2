@@ -1,0 +1,1 @@
+../skills/krea2-anime/scripts/run_prompt.py
